@@ -2,6 +2,8 @@ import argparse
 from pathlib import Path
 from typing import List
 
+from .indexer import Match, search_files
+
 
 def parse_args(argv: List[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -39,13 +41,29 @@ def main(argv: List[str] | None = None) -> int:
         print("No existing paths given.")
         return 1
 
-    print(f"query: {args.query}")
-    for p in existing_paths:
-        print(f"- {p}")
+    matches = search_files(
+        args.query,
+        existing_paths,
+        extensions=args.extensions,
+        ignore_hidden=args.ignore_hidden,
+    )
+
+    if not matches:
+        print("No matches found.")
+        return 1
+
+    for m in matches:
+        render_match(m)
 
     return 0
 
 
+def render_match(match: Match) -> None:
+    location = f"{match.path}:{match.line_no}"
+    print(location)
+    print(match.line.rstrip())
+    print("-" * len(location))
+
+
 if __name__ == "__main__":
     raise SystemExit(main())
-
