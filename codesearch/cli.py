@@ -2,6 +2,7 @@ import argparse
 from pathlib import Path
 from typing import List
 
+from .config import load_config
 from .indexer import Match, search_files
 
 
@@ -33,8 +34,15 @@ def parse_args(argv: List[str] | None = None) -> argparse.Namespace:
 def main(argv: List[str] | None = None) -> int:
     args = parse_args(argv)
 
-    # For now just validate input and print it back.
     paths = [Path(p).expanduser() for p in args.paths]
+
+    if not paths:
+        loaded = load_config()
+        if loaded is None:
+            print("No paths given and no config file found.")
+            return 1
+        paths = loaded.roots
+
     existing_paths = [p for p in paths if p.exists()]
 
     if not existing_paths:
