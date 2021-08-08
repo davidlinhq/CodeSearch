@@ -13,13 +13,31 @@ It is just a personal side project that I can tweak whenever I feel like it.
 
 ## Goals
 
-- Make it easy to scan search results from the terminal
-- Keep the codebase readable and small
-- Avoid external services or databases
+- Make it easy to scan search results from the terminal.
+- Keep the codebase readable and small.
+- Avoid external services or databases.
 
 ## Non-goals
 
-- Fancy UI
-- Perfect ranking
-- Handling extremely large repositories
+- Fancy UI.
+- Perfect ranking.
+- Handling extremely large repositories.
 
+## Usage
+
+The basic call looks like this:
+
+```bash
+codesearch \"keyword\" path/to/project
+```
+
+If you do not want to type folders every time, you can create a small config file at `~/.codesearch.json`:
+
+```json
+{
+  \"roots\": [\"~/code\", \"~/notes\"],
+  \"extensions\": [\"py\", \"md\"]
+}
+```
+
+When no paths are provided on the command line, the tool will fall back to whatever you configured there.
