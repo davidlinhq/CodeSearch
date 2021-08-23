@@ -3,6 +3,7 @@ from pathlib import Path
 from typing import List
 
 from .config import load_config
+from .formatter import format_match
 from .indexer import Match, search_files
 
 
@@ -61,16 +62,10 @@ def main(argv: List[str] | None = None) -> int:
         return 1
 
     for m in matches:
-        render_match(m)
+        print(format_match(m))
+        print()
 
     return 0
-
-
-def render_match(match: Match) -> None:
-    location = f"{match.path}:{match.line_no}"
-    print(location)
-    print(match.line.rstrip())
-    print("-" * len(location))
 
 
 if __name__ == "__main__":
